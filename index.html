@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Meme Button</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Кнопка = картинка */
+  #playBtn {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  #playBtn img {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<!-- Картинка-кнопка -->
+<button id="playBtn">
+  <img src="photo.jpg" alt="meme">
+</button>
+
+<audio id="audio" src="muzlo.mp3" preload="auto"></audio>
+
+<script>
+const audio = document.getElementById("audio");
+const btn = document.getElementById("playBtn");
+
+btn.addEventListener("click", () => {
+  audio.volume = 1.0;
+  audio.play();
+  btn.style.pointerEvents = "none";
+});
+</script>
+
+</body>
+</html> 
